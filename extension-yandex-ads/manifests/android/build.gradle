@@ -7,8 +7,17 @@ android {
 
 repositories {
 	mavenCentral()
+	// С 8.7.0 Yandex SDK публикуется только в репозитории Яндекса,
+	// в Maven Central новых версий нет.
+	maven {
+		url 'https://ads.maven.yandex.net/'
+		content {
+			includeGroup 'com.yandex.android'
+			includeGroupByRegex 'com\\.yandex\\.ads(\\..*)?'
+		}
+	}
 }
 
 dependencies {
-     implementation 'com.yandex.android:mobileads:8.6.0'
+     implementation 'com.yandex.android:mobileads:8.7.1'
 }
