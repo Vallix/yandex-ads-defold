@@ -24,6 +24,15 @@ android {
 repositories {
     mavenCentral()
     google()   // com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk
+    // С 8.7.0 Yandex SDK и адаптеры публикуются только в репозитории Яндекса,
+    // в Maven Central новых версий нет.
+    maven {
+        url 'https://ads.maven.yandex.net/'
+        content {
+            includeGroup 'com.yandex.android'
+            includeGroupByRegex 'com\\.yandex\\.ads(\\..*)?'
+        }
+    }
 
     // Сети, которых нет в mavenCentral.
     maven { url 'https://android-sdk.is.com/' }                                              // IronSource
@@ -36,9 +45,9 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.yandex.android:mobileads-mediation:8.6.0.0'
+    implementation 'com.yandex.android:mobileads-mediation:8.7.1.0'
     // Tapjoy есть в списке поддерживаемых адаптеров «Простой монетизации», но в
-    // сборный mobileads-mediation 8.6.0.0 не входит — подключаем отдельно.
+    // сборный mobileads-mediation 8.7.1.0 не входит — подключаем отдельно.
     // SDK тянется из https://sdk.tapjoy.com/ (репозиторий выше).
-    implementation 'com.yandex.ads.mediation:mobileads-tapjoy:14.8.0.1'
+    implementation 'com.yandex.ads.mediation:mobileads-tapjoy:14.8.0.2'
 }
